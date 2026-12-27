@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frontend Development Task Portfolio</title>
+<title>Full Stack Build Journal | Pradeep Kumar</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
@@ -115,6 +115,19 @@
                 radial-gradient(ellipse at 80% 20%, rgba(34,211,238,0.1) 0%, transparent 50%),
                 #020817;
   }
+  .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .track-card { position: relative; isolation: isolate; overflow: hidden; border: 1px solid rgba(148,163,184,.18); border-radius: 22px; padding: 26px; background: linear-gradient(145deg, rgba(15,23,42,.95), rgba(8,15,31,.92)); }
+  .track-card::after { content: ''; position: absolute; z-index: -1; width: 190px; height: 190px; border-radius: 50%; right: -85px; top: -95px; filter: blur(1px); opacity: .18; }
+  .track-card.frontend::after { background: #22d3ee; }
+  .track-card.backend::after { background: #a3e635; }
+  .track-kicker { font: 11px 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .14em; color: #94a3b8; }
+  .track-tag { display: inline-flex; border: 1px solid rgba(148,163,184,.2); background: rgba(15,23,42,.75); color: #cbd5e1; padding: 6px 10px; border-radius: 999px; font-size: 11px; }
+  .stack-rail { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .7rem; border: 1px dashed rgba(148,163,184,.2); border-radius: 16px; background: rgba(15,23,42,.55); padding: 14px; color: #94a3b8; font: 11px 'Space Mono', monospace; }
+  .stack-rail b { color: #64748b; font-weight: 400; }
+  .backend-card { border: 1px solid #1e293b; background: rgba(15,23,42,.7); border-radius: 16px; padding: 20px; }
+  .backend-card a { color: #a3e635; text-decoration: none; }
+  .backend-card a:hover { color: #d9f99d; }
+  @media (max-width: 700px) { .track-grid { grid-template-columns: 1fr; } .track-card { padding: 21px; } }
 </style>
 </head>
 
@@ -124,15 +137,13 @@
 <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/90 border-b border-slate-800/60">
   <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
     <h1 class="mono font-bold text-lg bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">
-      Task Portfolio
+      Full Stack Build Journal
     </h1>
-    <div class="hidden md:flex gap-8 text-sm font-medium">
-      <a href="#html" class="text-slate-400 hover:text-cyan-400 transition">HTML</a>
-      <a href="#css" class="text-slate-400 hover:text-purple-400 transition">CSS</a>
-      <a href="#bootstrap" class="text-slate-400 hover:text-amber-400 transition">Bootstrap</a>
-      <a href="#tailwind" class="text-slate-400 hover:text-emerald-400 transition">Tailwind</a>
+    <div class="flex flex-wrap justify-end gap-x-4 gap-y-2 text-xs sm:text-sm font-medium">
+      <a href="#html" class="text-slate-400 hover:text-cyan-400 transition">Frontend</a>
       <a href="#javascript" class="text-slate-400 hover:text-yellow-400 transition">JavaScript</a>
-      <a href="#task" class="text-slate-400 hover:text-rose-400 transition">Task</a>
+      <a href="#backend" class="text-slate-400 hover:text-emerald-400 transition">Backend + MERN</a>
+      <a href="#task" class="text-slate-400 hover:text-rose-400 transition">Task board</a>
     </div>
   </div>
 </nav>
@@ -140,21 +151,43 @@
 <!-- Hero -->
 <section class="hero-bg relative overflow-hidden">
   <div class="max-w-7xl mx-auto px-6 py-24 text-center">
-    <p class="mono text-cyan-400 text-sm tracking-widest mb-4 uppercase">Frontend Development</p>
+    <p class="mono text-cyan-400 text-sm tracking-widest mb-4 uppercase">A full-stack learning journal</p>
     <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-      Task <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent">Portfolio</span>
+      Build <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent">from both sides.</span>
     </h1>
     <p class="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-      A complete collection of HTML, CSS, Bootstrap and Tailwind assignments organized in a modern responsive dashboard.
+      A living map of frontend craft, JavaScript practice, and the MERN path ahead. Browse the work, follow the build, and see what is next.
     </p>
     <div class="mt-10 max-w-md mx-auto relative">
       <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
       </svg>
-      <input type="text" id="searchInput" placeholder="Search assignments..."
+      <input type="text" id="searchInput" placeholder="Find a task, skill, or project..."
         class="w-full pl-10 pr-5 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:outline-none focus:border-cyan-400 text-white placeholder-slate-500 text-sm transition"/>
     </div>
   </div>
+</section>
+
+
+<!-- Two sides of the build -->
+<section class="max-w-7xl mx-auto px-6 pt-8 pb-2">
+  <div class="track-grid">
+    <article class="track-card frontend">
+      <p class="track-kicker text-cyan-300">01 / Frontend studio</p>
+      <h2 class="text-2xl font-bold mt-3">Interfaces, interactions, polish.</h2>
+      <p class="text-slate-400 text-sm leading-relaxed mt-3">The original task archive lives here: HTML, CSS, Bootstrap, Tailwind, and JavaScript experiments, with each exercise one click away.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="track-tag">HTML + CSS</span><span class="track-tag">Bootstrap</span><span class="track-tag">Tailwind</span><span class="track-tag">JavaScript</span></div>
+      <a href="#html" class="open-btn bg-cyan-600 hover:bg-cyan-500 text-white mt-6">Explore frontend <span aria-hidden="true">↘</span></a>
+    </article>
+    <article class="track-card backend">
+      <p class="track-kicker text-lime-300">02 / MERN workbench</p>
+      <h2 class="text-2xl font-bold mt-3">From browser state to real data.</h2>
+      <p class="text-slate-400 text-sm leading-relaxed mt-3">JavaScript and React practice is collected in the Backend_SLA workspace. The next layer is server APIs, persistence, and wiring the UI to live data.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="track-tag">React labs</span><span class="track-tag">Node.js</span><span class="track-tag">Express · next</span><span class="track-tag">MongoDB · next</span></div>
+      <a href="#backend" class="open-btn bg-lime-700 hover:bg-lime-600 text-white mt-6">See the MERN track <span aria-hidden="true">↘</span></a>
+    </article>
+  </div>
+  <div class="stack-rail mt-4" aria-label="Full stack learning path"><span>UI</span><b>→</b><span>React</span><b>→</b><span>REST API</span><b>→</b><span>MongoDB</span><b>→</b><span>Ship it</span></div>
 </section>
 
 <!-- Stats -->
@@ -708,6 +741,39 @@
   </div>
 </section>
 
+
+<!-- Backend and MERN workspace -->
+<section id="backend" class="max-w-7xl mx-auto px-6 py-12">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-7">
+    <div>
+      <p class="mono text-lime-300 text-xs tracking-widest uppercase">Second track / JavaScript + React</p>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">Backend &amp; MERN workbench</h2>
+      <p class="text-slate-400 mt-3 max-w-2xl">The linked workspace currently contains JavaScript foundations and React apps. Express APIs and MongoDB work are the next layer, so they are marked as the roadmap instead of being presented as completed projects.</p>
+    </div>
+    <a href="https://github.com/Pradeepkumar0018/Backend_SLA" target="_blank" rel="noreferrer" class="open-btn bg-lime-700 hover:bg-lime-600 text-white">Open Backend_SLA ↗</a>
+  </div>
+  <div class="grid md:grid-cols-3 gap-4">
+    <article class="backend-card searchable" data-track="backend">
+      <div class="flex items-center justify-between gap-3"><span class="badge bg-yellow-500/20 text-yellow-300">Practice archive</span><span class="text-slate-500 text-xs mono">JS / 01–08</span></div>
+      <h3 class="text-xl font-semibold mt-4">JavaScript foundations</h3>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">Variables, loops, arrays, callbacks, and closures. Small exercises build the language layer behind the apps.</p>
+      <a class="inline-block mt-5 text-sm font-semibold" href="https://github.com/Pradeepkumar0018/Backend_SLA/tree/main/JS" target="_blank" rel="noreferrer">Browse JS exercises ↗</a>
+    </article>
+    <article class="backend-card searchable" data-track="backend">
+      <div class="flex items-center justify-between gap-3"><span class="badge bg-cyan-500/20 text-cyan-300">App practice</span><span class="text-slate-500 text-xs mono">React / 01–10</span></div>
+      <h3 class="text-xl font-semibold mt-4">React projects</h3>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">Student portals, navigation, forms, state, and CRUD-style interfaces. The projects show the client side that will connect to APIs.</p>
+      <a class="inline-block mt-5 text-sm font-semibold" href="https://github.com/Pradeepkumar0018/Backend_SLA/tree/main/React" target="_blank" rel="noreferrer">Browse React projects ↗</a>
+    </article>
+    <article class="backend-card searchable" data-track="backend">
+      <div class="flex items-center justify-between gap-3"><span class="badge bg-violet-500/20 text-violet-300">Next up</span><span class="text-slate-500 text-xs mono">API / DATA</span></div>
+      <h3 class="text-xl font-semibold mt-4">Connect the full stack</h3>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">Build an Express REST API, add MongoDB persistence, introduce auth, then connect a React project and deploy the complete flow.</p>
+      <div class="flex flex-wrap gap-2 mt-4"><span class="track-tag">Express routes</span><span class="track-tag">MongoDB</span><span class="track-tag">Auth</span></div>
+    </article>
+  </div>
+</section>
+
 <!-- Task -->
 <section id="task" class="max-w-7xl mx-auto px-6 py-10">
   <h2 class="text-3xl font-bold mb-10 text-rose-400">Task</h2>
@@ -720,14 +786,14 @@
           <th class="text-left px-6 py-4">Assignment</th>
           <th class="text-left px-6 py-4">Open</th>
         </tr>
+      </thead>
+      <tbody>
          <tr class="searchable border-b border-slate-800 hover:bg-slate-800/40">
           <td class="px-6 py-4"><span class="badge bg-rose-500/20 text-rose-300">Task</span></td>
           <td class="px-6 py-4 text-slate-400">Day 1</td>
           <td class="px-6 py-4 text-white font-medium">Day 13 Task</td>
           <td class="px-6 py-4"><a href="Js-1/Day_13/task.html" class="open-btn bg-rose-600 hover:bg-rose-500 text-white">Open</a></td>
         </tr>
-      </thead>
-      <tbody>
         <!-- Add new Task rows below this line, following the pattern:
         <tr class="searchable border-b border-slate-800 hover:bg-slate-800/40">
           <td class="px-6 py-4"><span class="badge bg-rose-500/20 text-rose-300">Task</span></td>
@@ -758,7 +824,7 @@
 <footer class="mt-20 border-t border-slate-800/60">
   <div class="max-w-7xl mx-auto px-6 py-12 text-center">
     <p class="mono text-lg font-bold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">
-      Frontend Development Task Portfolio
+      Full Stack Build Journal
     </p>
     <p class="mt-3 text-slate-400 text-sm">Developed by Pradeep Kumar</p>
     <div class="mt-4 flex justify-center gap-4 text-xs">
@@ -767,7 +833,9 @@
       <span class="badge bg-amber-500/20 text-amber-300">Bootstrap</span>
       <span class="badge bg-emerald-500/20 text-emerald-300">Tailwind CSS</span>
       <span class="badge bg-emerald-500/20 text-emerald-300">JavaScript</span>
-      <span class="badge bg-rose-500/20 text-rose-300">Task</span>
+      <span class="badge bg-rose-500/20 text-rose-300">Task board</span>
+      <span class="badge bg-cyan-500/20 text-cyan-300">React</span>
+      <span class="badge bg-lime-500/20 text-lime-300">MERN roadmap</span>
     </div>
   </div>
 </footer>
@@ -778,13 +846,13 @@
   searchInput.addEventListener("input", function () {
     const filter = this.value.toLowerCase().trim();
 
-    document.querySelectorAll("tr.searchable").forEach(row => {
-      const text = row.textContent.toLowerCase();
-      row.style.display = text.includes(filter) ? "" : "none";
+    document.querySelectorAll(".searchable").forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(filter) ? "" : "none";
     });
 
     document.querySelectorAll("section[id]").forEach(section => {
-      const visibleRows = section.querySelectorAll("tr.searchable:not([style*='display: none'])");
+      const visibleRows = section.querySelectorAll(".searchable:not([style*='display: none'])");
       section.style.display = visibleRows.length > 0 || filter === "" ? "" : "none";
     });
   });
