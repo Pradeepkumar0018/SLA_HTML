@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>React Day 13 · useEffect lab</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09090d;--panel:#141216;--line:#39252d;--text:#f8f2f3;--muted:#b49fa5;--red:#ff405c;--orange:#ff956d}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#3b111c 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,sans-serif}
+    .wrap{max-width:1040px;margin:auto;padding:32px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding-bottom:20px}.back{color:#ff9aab;text-decoration:none;font-size:13px}.tag{color:var(--orange);font:11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+    h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.04em;line-height:1.08;margin:18px 0 8px}.lead{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}.card{background:linear-gradient(150deg,#191519,#111013);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.card h2{font-size:17px;margin:0 0 6px}.card p{color:var(--muted);margin:0 0 14px;font-size:13px}.value{font:600 24px ui-monospace,monospace;margin:12px 0;color:#fff}.small-value{font:600 20px ui-monospace,monospace;color:#ff9aab;margin:8px 0}
+    button{border:1px solid #713042;background:#35121d;color:#ffe8ed;border-radius:9px;padding:9px 13px;font:600 13px inherit;cursor:pointer}button:hover{background:#4c1726;border-color:var(--red)}button+button{margin-left:8px}.status{font-size:12px;color:var(--orange);min-height:20px}.note{margin-top:16px;padding:12px 14px;border:1px solid #4b3037;background:#171215;border-radius:11px;color:#d1b9bf;font-size:12px}
+    @media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{padding:22px 15px 42px}.top{align-items:flex-start}}
+  </style>
+  <script type="importmap">{"imports":{"react":"https://esm.sh/react@19.3.1"}}</script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><span class="tag">Backend · React · Day 13</span><a class="back" href="../../../index.html">← Task Explorer</a></header>
+    <h1>useEffect &amp; timers</h1><p class="lead">Explore dependency arrays, render effects, interval cleanup, timeouts, and effects working together.</p>
+    <section class="grid" id="root"></section>
+    <p class="note">Open the browser console to see the effect logs. Start and stop the timers to see cleanup in action.</p>
+  </main>
+  <script type="module">
+    import React,{useEffect,useState} from "react";
+    import {createRoot} from "https://esm.sh/react-dom@19.3.1/client?external=react";
+    const h=React.createElement;
+    function Timer(){const [count,setCount]=useState(0);useEffect(()=>{const id=setInterval(()=>setCount(v=>v+1),1000);return()=>clearInterval(id)},[]);return h("div",{className:"small-value"},"Timer: "+count+"s")}
+    function Combined(){const [count,setCount]=useState(0);useEffect(()=>{console.log("Task 5 - Count value:",count)},[count]);useEffect(()=>{const id=setInterval(()=>setCount(v=>v+1),1000);return()=>clearInterval(id)},[]);return h(React.Fragment,null,h("div",{className:"small-value"},"Combined count: "+count),h("button",{onClick:()=>setCount(count+1)},"Increment"))}
+    function App(){
+      const [count,setCount]=useState(0),[showTimer,setShowTimer]=useState(false),[showTimeout,setShowTimeout]=useState(false),[showCombined,setShowCombined]=useState(false),[message,setMessage]=useState("");
+      useEffect(()=>{console.log("Task 1 - Count value:",count)},[count]);
+      useEffect(()=>{console.log("Task 2 - Every render:",count)});
+      useEffect(()=>{if(!showTimeout){setMessage("");return}setMessage("Message scheduled for 3 seconds…");const id=setTimeout(()=>setMessage("Timeout complete — check the console."),3000);return()=>clearTimeout(id)},[showTimeout]);
+      return h(React.Fragment,null,
+        h("article",{className:"card"},h("h2",null,"01 · Dependency array"),h("p",null,"Runs when count changes."),h("div",{className:"value"},"Count: "+count),h("button",{onClick:()=>setCount(count+1)},"Increment")),
+        h("article",{className:"card"},h("h2",null,"02 · Every render"),h("p",null,"No dependency array means this effect runs after each render."),h("div",{className:"status"},"Check the browser console for render logs.")),
+        h("article",{className:"card"},h("h2",null,"03 · Interval timer"),h("p",null,"Mount starts a one second interval; unmount clears it."),h("button",{onClick:()=>setShowTimer(!showTimer)},showTimer?"Stop timer":"Start timer"),showTimer?h(Timer):null),
+        h("article",{className:"card"},h("h2",null,"04 · Timeout cleanup"),h("p",null,"Schedule a message, or cancel it before it fires."),h("button",{onClick:()=>setShowTimeout(!showTimeout)},showTimeout?"Cancel timeout":"Start timeout"),h("div",{className:"status"},message)),
+        h("article",{className:"card"},h("h2",null,"05 · Combined effects"),h("p",null,"A counter combines a dependency effect and an interval."),h("button",{onClick:()=>setShowCombined(!showCombined)},showCombined?"Unmount counter":"Mount counter"),showCombined?h(Combined):null)
+      )
+    }
+    createRoot(document.getElementById("root")).render(h(App));
+  </script>
+</body>
+</html>
